@@ -432,6 +432,34 @@ def cmd_encode(args):
         _close_reporter(reporter)
 
 
+def _report_file_info(blocks, output_path) -> bool:
+    """Print the sender's file information, if the stream carried any.
+
+    Returns False only when the sender's checksums don't match the file.
+    """
+    from . import file_info
+    from .protocol import unpack
+
+    try:
+        header, _ = unpack(blocks[0], skip_crc=True)
+    except (ValueError, IndexError):
+        return True
+    info = file_info.collector.for_header(header)
+    if info is None:
+        return True
+    if info.name:
+        print(f"Sender's file name: {info.name}")
+    if file_info.verify(info, output_path):
+        print(f"Checksum: matches the sender (SHA-256 {info.sha256.hex()})")
+        return True
+    print(
+        "Warning: the file does not match the sender's checksum "
+        f"(expected {info.file_size} bytes, SHA-256 {info.sha256.hex()})",
+        file=sys.stderr,
+    )
+    return False
+
+
 def cmd_decode(args):
     """Handle the 'decode' subcommand."""
     from .decoder import extract_qr_from_video, decode_blocks_to_file
@@ -470,6 +498,8 @@ def cmd_decode(args):
 
         if written is None:
             sys.exit(1)
+        if not _report_file_info(blocks, output_path):
+            sys.exit(3)
     except KeyboardInterrupt:
         # Remove partial output file on interrupt.
         try:

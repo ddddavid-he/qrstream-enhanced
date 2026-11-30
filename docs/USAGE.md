@@ -179,6 +179,11 @@ qrstream decode <video> -o output_file [options]
 | `--output-mode` | `auto` | Progress/status rendering: `auto`, `log`, `quiet`, or `verbose` (same as encode) |
 | `-v, --verbose` | - | Alias for `--output-mode verbose` (kept for backward compatibility) |
 
+Some senders, such as the QRStream mobile apps, add optional file-information codes to the stream (see
+[File-information codes](#file-information-codes-optional)). When the video contains one, `decode` prints the
+sender's file name and checks the output against the sender's checksums. If they don't match, it prints a
+warning, keeps the file and exits with status 3.
+
 ### Calibrate (Auto-calibrate Channel Parameters) — *experimental*
 
 ```bash
@@ -397,6 +402,14 @@ Offset  Size  Field
 - Default encoding uses **V4 + RaptorQ + base45 alphanumeric QR**.
 - The decoder auto-detects V4 (RaptorQ) vs V3 (LT) from the version byte, and tries base45 → base64 in order, preserving compatibility with older videos.
 - V3/V4 extend `filesize` to `uint64` and `block_count`/`symbol_count` to `uint32`, supporting larger files and block counts.
+
+### File-information codes (optional)
+
+A sender may add one extra QR code in the first frame and then once every 30 frames. It is base45-encoded like
+the blocks and starts with the magic `QSM`. It carries the original file name and size, plus the file's MD5 and
+SHA-256. Its payload size, symbol count and symbol size must equal the data blocks' header fields, which ties it
+to one stream. Decoders that don't know it reject it like any unreadable code, because its first byte is not a
+block version. The data blocks are unchanged. The byte layout is in `src/qrstream/file_info.py`.
 
 ### Encoding Modes
 

@@ -34,6 +34,7 @@ av.logging.set_level(av.logging.FATAL)
 
 from .lt_decoder import LTDecoder
 from .protocol import unpack, V4_VERSION
+from . import file_info as _file_info
 from .raptorq_codec import RaptorQDecoder
 from .qr_utils import try_decode_qr, try_decode_qr_with_bbox
 from . import protocol as _protocol_mod
@@ -740,6 +741,8 @@ def _try_decode_qr_payload(
             return (candidate, header.seed, is_alpha)
         except (ValueError, struct.error):
             continue
+    # Not a block: maybe an optional file-information code (see file_info).
+    _file_info.collector.observe(qr_data)
     return None
 
 
@@ -1596,6 +1599,7 @@ def extract_qr_from_video(video_path: str, sample_rate: int = 0,
     """
     if reporter is None:
         reporter = QuietReporter()
+    _file_info.collector.reset()
 
     total_frames, src_fps, src_w, src_h = _get_video_info(video_path)
     src_max = max(src_w, src_h)
