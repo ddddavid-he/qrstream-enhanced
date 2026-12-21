@@ -10,6 +10,8 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'web/**'
+      - 'robots.txt'
+      - 'LICENSE'
   workflow_dispatch:
 
 permissions:

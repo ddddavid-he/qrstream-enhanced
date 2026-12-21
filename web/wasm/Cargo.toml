@@ -3,7 +3,7 @@ name = "qrstream-decode"
 version = "0.1.0"
 edition = "2021"
 description = "QRStream V4 (RaptorQ) real-time decoder core for WebAssembly"
-license = "MIT"
+license-file = "LICENSE"
 
 [lib]
 crate-type = ["cdylib", "rlib"]

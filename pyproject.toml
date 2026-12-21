@@ -4,7 +4,8 @@ dynamic = ["version"]
 description = "Encode and decode files via QR code video streams using LT fountain codes and RaptorQ"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { file = "LICENSE" }
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "David He", email = "hewei201031l@outlook.com" },
 ]
@@ -21,7 +22,6 @@ keywords = [
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",

@@ -2,6 +2,7 @@
   "name": "qrstream-web",
   "private": true,
   "version": "0.1.0",
+  "license": "SEE LICENSE IN ../LICENSE",
   "type": "module",
   "scripts": {
     "build:wasm": "cd wasm && PATH=\"$HOME/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$PATH\" wasm-pack build --target web --release",

@@ -58,4 +58,4 @@ Web changes merged into `main` are built and deployed by the [Pages workflow](.g
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE)

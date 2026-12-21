@@ -58,4 +58,4 @@ uv sync --dev
 
 ## 许可证
 
-MIT
+[MITNC-1.0](LICENSE)
